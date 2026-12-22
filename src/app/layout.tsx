@@ -5,10 +5,23 @@ import { LANG_COOKIE, siteDefaults } from "@/config/site";
 import { isLang } from "@/lib/i18n";
 import RegisterSW from "@/components/RegisterSW";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+/** Never crash the build on a badly typed NEXT_PUBLIC_SITE_URL (e.g. missing https://). */
+function safeBase(): URL {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/^["']|["']$/g, "");
+  for (const candidate of [raw, raw ? `https://${raw}` : ""]) {
+    try {
+      if (candidate) return new URL(candidate);
+    } catch {
+      /* try next */
+    }
+  }
+  return new URL("http://localhost:3000");
+}
+
 
 export const metadata: Metadata = {
-  metadataBase: new URL(base),
+  metadataBase: safeBase(),
   title: { default: siteDefaults.siteName, template: `%s | ${siteDefaults.siteName}` },
   description: "Catalogue and WhatsApp enquiry channel for traditional products listed by their Hausa names. Not medical advice.",
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
