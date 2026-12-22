@@ -1,0 +1,20 @@
+{
+  "name": "maganin-gargajiya-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor Android wrapper that opens the live Maganin Gargajiya website",
+  "scripts": {
+    "add": "cap add android",
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "assets": "capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5"
+  }
+}

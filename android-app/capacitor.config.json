@@ -1,0 +1,11 @@
+{
+  "appId": "com.example.maganingargajiya",
+  "appName": "Maganin Gargajiya",
+  "webDir": "www",
+  "server": {
+    "url": "https://YOUR-LIVE-SITE.vercel.app",
+    "cleartext": false,
+    "allowNavigation": ["YOUR-LIVE-SITE.vercel.app", "*.supabase.co"]
+  },
+  "android": { "allowMixedContent": false }
+}
